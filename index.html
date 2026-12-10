@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shumin Zhao 赵舒旻</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@300;400&family=Source+Code+Pro:wght@300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@400&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
       --ink:        #1a1f2e;
@@ -23,13 +23,13 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; font-size: 112.5%; scroll-padding-top: 8rem; }
 
     body {
       font-family: 'EB Garamond', 'Noto Serif SC', Georgia, serif;
       background: var(--paper);
       color: var(--ink);
-      font-size: 19px;
+      font-size: 1.22rem;
       line-height: 1.75;
       overflow-x: hidden;
     }
@@ -50,7 +50,7 @@
 
     .nav-logo {
       font-family: 'Noto Serif SC', serif;
-      font-weight: 300;
+      font-weight: 400;
       font-size: 1rem;
       color: var(--blue-deep);
       letter-spacing: 0.05em;
@@ -59,14 +59,14 @@
 
     .nav-links {
       display: flex;
-      gap: 2.5rem;
+      gap: 1.5rem;
       list-style: none;
     }
 
     .nav-links a {
       font-family: 'Source Code Pro', monospace;
-      font-size: 0.8rem;
-      font-weight: 300;
+      font-weight: 500;
+      font-size: 0.875rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-light);
@@ -124,14 +124,15 @@
     }
 
     .hero-text {
-      padding-right: 5rem;
+      padding-right: 2.5rem;
       animation: fadeUp 1s ease both;
     }
 
     .hero-overline {
       font-family: 'Source Code Pro', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
+      font-weight: 500;
+      font-size: 0.875rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--blue-mid);
       margin-bottom: 1.5rem;
@@ -160,7 +161,7 @@
     .name-zh {
       font-family: 'Noto Serif SC', serif;
       font-size: clamp(1rem, 1.8vw, 1.3rem);
-      font-weight: 300;
+      font-weight: 400;
       color: var(--ink-muted);
       margin-bottom: 2rem;
       letter-spacing: 0.15em;
@@ -183,7 +184,8 @@
 
     .tag {
       font-family: 'Source Code Pro', monospace;
-      font-size: 0.72rem;
+      font-weight: 500;
+      font-size: 0.875rem;
       letter-spacing: 0.08em;
       padding: 0.3rem 0.8rem;
       border: 1px solid var(--blue-light);
@@ -199,7 +201,8 @@
 
     .btn {
       font-family: 'Source Code Pro', monospace;
-      font-size: 0.8rem;
+      font-weight: 500;
+      font-size: 0.875rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       padding: 0.75rem 1.8rem;
@@ -230,7 +233,7 @@
     }
 
     .hero-side {
-      padding-left: 5rem;
+      padding-left: 2.5rem;
       animation: fadeUp 1s 0.2s ease both;
     }
 
@@ -242,7 +245,8 @@
 
     .affiliation-card .institution {
       font-family: 'Source Code Pro', monospace;
-      font-size: 0.72rem;
+      font-weight: 500;
+      font-size: 0.875rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--blue-mid);
@@ -264,7 +268,7 @@
     /* ── SECTIONS ────────────────────────────────────── */
     section {
       padding: 6rem 4rem;
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
       opacity: 0;
       transform: translateY(24px);
@@ -287,7 +291,8 @@
 
     .section-num {
       font-family: 'Source Code Pro', monospace;
-      font-size: 0.72rem;
+      font-weight: 500;
+      font-size: 0.875rem;
       color: var(--blue-mid);
       letter-spacing: 0.1em;
     }
@@ -326,7 +331,8 @@
 
     .photo-slot .photo-placeholder {
       font-family: 'Source Code Pro', monospace;
-      font-size: 0.6rem;
+      font-weight: 500;
+      font-size: 0.875rem;
       letter-spacing: 0.08em;
       color: var(--blue-mid);
       text-align: center;
@@ -344,7 +350,7 @@
     .about-grid {
       display: grid;
       grid-template-columns: 1.6fr 1fr;
-      gap: 5rem;
+      gap: 3rem;
       align-items: start;
     }
 
@@ -361,7 +367,8 @@
 
     .about-sidebar h3 {
       font-family: 'Source Code Pro', monospace;
-      font-size: 0.72rem;
+      font-weight: 500;
+      font-size: 0.875rem;
       text-transform: uppercase;
       letter-spacing: 0.15em;
       color: var(--blue-mid);
@@ -393,7 +400,8 @@
 
     .edu-year {
       font-family: 'Source Code Pro', monospace;
-      font-size: 0.72rem;
+      font-weight: 500;
+      font-size: 0.875rem;
       color: var(--ink-muted);
       letter-spacing: 0.08em;
     }
@@ -418,8 +426,9 @@
 
     .research-num {
       font-family: 'Source Code Pro', monospace;
+      font-weight: 500;
       font-size: 2rem;
-      font-weight: 300;
+      font-weight: 400;
       color: var(--blue-light);
       display: block;
       margin-bottom: 1rem;
@@ -458,6 +467,7 @@
 
     .pub-year {
       font-family: 'Source Code Pro', monospace;
+      font-weight: 500;
       font-size: 0.85rem;
       color: var(--ink-muted);
       letter-spacing: 0.08em;
@@ -467,7 +477,8 @@
 
     .pub-content .pub-type {
       font-family: 'Source Code Pro', monospace;
-      font-size: 0.72rem;
+      font-weight: 500;
+      font-size: 0.875rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--blue-mid);
@@ -508,7 +519,8 @@
 
     .teaching-item .course-code {
       font-family: 'Source Code Pro', monospace;
-      font-size: 0.72rem;
+      font-weight: 500;
+      font-size: 0.875rem;
       letter-spacing: 0.1em;
       color: var(--blue-mid);
       margin-bottom: 0.5rem;
@@ -531,7 +543,8 @@
 
     .teaching-item .course-period {
       font-family: 'Source Code Pro', monospace;
-      font-size: 0.72rem;
+      font-weight: 500;
+      font-size: 0.875rem;
       color: var(--ink-muted);
       letter-spacing: 0.06em;
     }
@@ -540,7 +553,7 @@
     .contact-inner {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6rem;
+      gap: 3rem;
       align-items: start;
     }
 
@@ -574,7 +587,8 @@
 
     .contact-link .link-label {
       font-family: 'Source Code Pro', monospace;
-      font-size: 0.72rem;
+      font-weight: 500;
+      font-size: 0.875rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--ink-muted);
@@ -599,7 +613,8 @@
 
     .contact-quote cite {
       font-family: 'Source Code Pro', monospace;
-      font-size: 0.72rem;
+      font-weight: 500;
+      font-size: 0.875rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--ink-muted);
@@ -617,7 +632,8 @@
 
     footer p {
       font-family: 'Source Code Pro', monospace;
-      font-size: 0.72rem;
+      font-weight: 500;
+      font-size: 0.875rem;
       letter-spacing: 0.08em;
       color: var(--ink-muted);
     }
@@ -656,6 +672,30 @@
       .pub-item { grid-template-columns: 50px 1fr; gap: 1rem; }
 
       footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+    /* Readable typography across desktop and mobile. */
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
+    .tag { max-width: 100%; font-weight: 500; letter-spacing: 0.03em; }
+    .hero-text, .hero-side, .about-text, .about-sidebar,
+    .contact-text, .pub-content { min-width: 0; }
+    .contact-link { overflow-wrap: anywhere; align-items: baseline; }
+    .contact-link .link-label { width: 5.5rem; }
+    .research-item { padding: 1.7rem; }
+    @media (max-width: 1100px) {
+      nav { padding: 0.8rem 1.5rem; flex-direction: column; gap: 0.4rem; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 0.2rem 1.2rem; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { gap: 0.2rem 0.8rem; }
+      .nav-links a { letter-spacing: 0.04em; }
+      .hero-overline { letter-spacing: 0.06em; gap: 0.6rem; }
+      .hero-overline::before { width: 1rem; flex-shrink: 0; }
+      .section-header { gap: 0.75rem; }
+      .pub-item { grid-template-columns: 1fr; gap: 0.4rem; }
+      .pub-year { text-align: left; }
+      .contact-link { flex-wrap: wrap; gap: 0.3rem 1rem; }
+      footer { padding: 2rem 1.5rem; }
     }
   </style>
 </head>
