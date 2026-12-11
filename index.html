@@ -549,6 +549,107 @@
       letter-spacing: 0.06em;
     }
 
+    /* ── PROJECTS ────────────────────────────────────── */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 2.5rem;
+      padding: 2.4rem;
+      border: 1px solid var(--rule);
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .project-card:hover {
+      border-color: var(--blue-light);
+      box-shadow: 0 4px 24px rgba(44,95,138,0.06);
+    }
+
+    .project-main { min-width: 0; }
+
+    .project-meta {
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 500;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--blue-mid);
+      margin-bottom: 0.6rem;
+    }
+
+    .project-main h3 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--blue-deep);
+      line-height: 1.35;
+      margin-bottom: 1rem;
+    }
+
+    .project-main p {
+      font-size: 1.12rem;
+      color: var(--ink-light);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .project-main p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.4rem 0 1.8rem;
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .project-details {
+      min-width: 0;
+      border-left: 1px solid var(--rule);
+      padding-left: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      justify-content: center;
+    }
+
+    .project-detail-item {
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .project-detail-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .project-detail-label {
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 500;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--blue-mid);
+      margin-bottom: 0.25rem;
+    }
+
+    .project-detail-value {
+      font-size: 1.02rem;
+      color: var(--ink-light);
+      line-height: 1.55;
+    }
+
     /* ── CONTACT ─────────────────────────────────────── */
     .contact-inner {
       display: grid;
@@ -663,6 +764,19 @@
       .contact-inner,
       .teaching-list { grid-template-columns: 1fr; gap: 2.5rem; }
 
+      .project-card {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 1.8rem;
+      }
+
+      .project-details {
+        border-left: none;
+        border-top: 1px solid var(--rule);
+        padding-left: 0;
+        padding-top: 1.5rem;
+      }
+
       .research-grid {
         grid-template-columns: 1fr;
       }
@@ -695,6 +809,8 @@
       .pub-item { grid-template-columns: 1fr; gap: 0.4rem; }
       .pub-year { text-align: left; }
       .contact-link { flex-wrap: wrap; gap: 0.3rem 1rem; }
+      .project-card { padding: 1.4rem; }
+      .project-actions .btn { width: 100%; text-align: center; padding: 0.75rem 1rem; letter-spacing: 0.08em; }
       footer { padding: 2rem 1.5rem; }
     }
   </style>
@@ -709,6 +825,7 @@
     <li><a href="#research">Research</a></li>
     <li><a href="#publications">Publications</a></li>
     <li><a href="#teaching">Teaching</a></li>
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#service">Service</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -954,10 +1071,61 @@
   </div>
 </section>
 
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>Projects</h2>
+  </div>
+  <div class="project-list">
+    <article class="project-card">
+      <div class="project-main">
+        <div class="project-meta">Instructional Design · ITLD 613 · UNR</div>
+        <h3>From CV to Website: Building Your Academic Website with AI Agents</h3>
+        <p>
+          A 60-minute asynchronous, self-paced Miro learning module helping graduate students—especially doctoral students in education without a programming background—collaborate with an AI agent (ChatGPT Desktop / Codex) to turn an academic CV into a personal website.
+        </p>
+        <p>
+          Grounded in Vygotsky's social constructivism, cognitive apprenticeship, and scaffolding, the module separates content and design planning from code generation so learners retain agency, verify accuracy critically, and improve their work through iterative prompting and peer feedback.
+        </p>
+        <div class="project-tags">
+          <span class="tag">AI Literacy</span>
+          <span class="tag">Social Constructivism</span>
+          <span class="tag">Cognitive Apprenticeship</span>
+          <span class="tag">Self-Paced · 60 min</span>
+          <span class="tag">Miro</span>
+        </div>
+        <div class="project-actions">
+          <a href="projects/ai-agent-website-module.html" class="btn btn-primary">Design Rationale &amp; Module &rarr;</a>
+          <a href="https://miro.com/app/board/uXjVEEHzgO4=/?share_link_id=140712535181" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open Miro Board &#8599;</a>
+        </div>
+      </div>
+      <div class="project-details">
+        <div class="project-detail-item">
+          <div class="project-detail-label">Learners</div>
+          <div class="project-detail-value">Graduate &amp; doctoral students (no coding required)</div>
+        </div>
+        <div class="project-detail-item">
+          <div class="project-detail-label">Tools</div>
+          <div class="project-detail-value">Miro · ChatGPT Desktop (Codex) · GitHub Pages <em>(optional)</em></div>
+        </div>
+        <div class="project-detail-item">
+          <div class="project-detail-label">Structure</div>
+          <div class="project-detail-value">7 modules · 3 short modeling videos, Flip Card checks, 4 scaffolded prompts, peer gallery &amp; reflection</div>
+        </div>
+        <div class="project-detail-item">
+          <div class="project-detail-label">Emphasis</div>
+          <div class="project-detail-value">Authentic task design, human-in-the-loop verification, and responsible AI publishing</div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
 <!-- SERVICE -->
 <section id="service">
   <div class="section-header">
-    <span class="section-num">05</span>
+    <span class="section-num">06</span>
     <h2>Professional Service</h2>
   </div>
   <div class="teaching-list">
@@ -973,7 +1141,7 @@
 <!-- CONTACT -->
 <section id="contact">
   <div class="section-header">
-    <span class="section-num">06</span>
+    <span class="section-num">07</span>
     <h2>Contact</h2>
   </div>
   <div class="contact-inner">
@@ -1017,7 +1185,6 @@
 <!-- FOOTER -->
 <footer>
   <p>© 2026 Shumin Zhao 赵舒旻 · University of Nevada, Reno</p>
-  <p>Built with care · Reno &amp; Fuzhou</p>
 </footer>
 
 <script>
