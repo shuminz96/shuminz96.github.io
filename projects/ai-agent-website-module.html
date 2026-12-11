@@ -1,1 +1,929 @@
-<!-- uploading full page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From CV to Website: Building Your Academic Website with AI Agents · Shumin Zhao 赵舒旻</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@400&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:        #1a1f2e;
+      --ink-light:  #2e3448;
+      --ink-muted:  #566078;
+      --blue-deep:  #1d3557;
+      --blue-mid:   #2c5f8a;
+      --blue-light: #a8c4d8;
+      --blue-pale:  #e8f0f6;
+      --paper:      #f7f5f0;
+      --white:      #ffffff;
+      --rule:       rgba(44, 95, 138, 0.15);
+      --accent:     #2c5f8a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 112.5%; scroll-padding-top: 8rem; }
+
+    body {
+      font-family: 'EB Garamond', 'Noto Serif SC', Georgia, serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 1.22rem;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-logo {
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 400;
+      font-size: 1rem;
+      color: var(--blue-deep);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 500;
+      font-size: 0.875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      text-decoration: none;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--blue-mid);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--blue-mid); }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { width: 100%; }
+
+    /* ── PROJECT HERO ────────────────────────────────── */
+    .project-hero {
+      padding: 9rem 4rem 4.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      text-decoration: none;
+      margin-bottom: 1.8rem;
+      transition: color 0.3s;
+    }
+
+    .back-link:hover { color: var(--blue-deep); }
+
+    .hero-overline {
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 500;
+      font-size: 0.875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-overline::before {
+      content: '';
+      display: inline-block;
+      width: 2rem;
+      height: 1px;
+      background: var(--blue-mid);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1.18;
+      color: var(--blue-deep);
+      margin-bottom: 1.4rem;
+      letter-spacing: -0.01em;
+      max-width: 24ch;
+    }
+
+    .hero-desc {
+      font-size: 1.28rem;
+      color: var(--ink-light);
+      max-width: 58ch;
+      margin-bottom: 2.2rem;
+      font-style: italic;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .btn {
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 500;
+      font-size: 0.875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.8rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--blue-deep);
+      color: var(--white);
+      border: 1px solid var(--blue-deep);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-mid);
+      border-color: var(--blue-mid);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--blue-deep);
+      border: 1px solid var(--blue-deep);
+    }
+
+    .btn-outline:hover {
+      background: var(--blue-pale);
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--rule);
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .summary-cell {
+      padding: 1.4rem 1.6rem;
+      border-right: 1px solid var(--rule);
+      min-width: 0;
+    }
+
+    .summary-cell:last-child { border-right: none; }
+
+    .summary-label {
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 500;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--blue-mid);
+      margin-bottom: 0.35rem;
+    }
+
+    .summary-value {
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    /* ── SECTIONS ────────────────────────────────────── */
+    section {
+      padding: 5rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-num {
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 500;
+      font-size: 0.875rem;
+      color: var(--blue-mid);
+      letter-spacing: 0.1em;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--blue-deep);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── DESIGN INTENT (01) ──────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-text, .about-sidebar { min-width: 0; }
+
+    .about-text p {
+      margin-bottom: 1.25rem;
+      color: var(--ink);
+      font-size: 1.18rem;
+    }
+
+    .about-text p:first-child {
+      font-size: 1.26rem;
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .affiliation-card {
+      border-left: 2px solid var(--blue-light);
+      padding: 1.4rem 1.4rem 1.4rem 1.8rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .affiliation-card:last-child { margin-bottom: 0; }
+
+    .affiliation-card .institution {
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 500;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--blue-mid);
+      margin-bottom: 0.45rem;
+    }
+
+    .affiliation-card .role {
+      font-size: 1.15rem;
+      color: var(--blue-deep);
+      margin-bottom: 0.45rem;
+      font-weight: 500;
+    }
+
+    .affiliation-card .detail {
+      font-size: 1.02rem;
+      color: var(--ink-light);
+      line-height: 1.65;
+    }
+
+    /* ── OBJECTIVES (02) ─────────────────────────────── */
+    .teaching-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .teaching-item {
+      padding: 2rem;
+      border: 1px solid var(--rule);
+      transition: border-color 0.3s, box-shadow 0.3s;
+      min-width: 0;
+    }
+
+    .teaching-item:hover {
+      border-color: var(--blue-light);
+      box-shadow: 0 4px 24px rgba(44,95,138,0.06);
+    }
+
+    .teaching-item .course-code {
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 500;
+      font-size: 0.875rem;
+      letter-spacing: 0.1em;
+      color: var(--blue-mid);
+      margin-bottom: 0.5rem;
+    }
+
+    .teaching-item h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--blue-deep);
+      margin-bottom: 0.65rem;
+      line-height: 1.4;
+    }
+
+    .teaching-item p {
+      font-size: 1.06rem;
+      color: var(--ink-light);
+      line-height: 1.65;
+    }
+
+    /* ── PEDAGOGICAL FOUNDATIONS (03) ────────────────── */
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--rule);
+    }
+
+    .research-item {
+      padding: 1.8rem;
+      border-right: 1px solid var(--rule);
+      transition: background 0.3s;
+      min-width: 0;
+    }
+
+    .research-item:last-child { border-right: none; }
+    .research-item:hover { background: var(--blue-pale); }
+
+    .research-num {
+      font-family: 'Source Code Pro', monospace;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--blue-light);
+      display: block;
+      margin-bottom: 0.85rem;
+      line-height: 1;
+    }
+
+    .research-item h3 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--blue-deep);
+      margin-bottom: 0.35rem;
+      line-height: 1.35;
+    }
+
+    .foundation-cite {
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.8rem;
+      color: var(--blue-mid);
+      margin-bottom: 0.85rem;
+      letter-spacing: 0.03em;
+    }
+
+    .research-item p {
+      font-size: 1.06rem;
+      color: var(--ink-light);
+      line-height: 1.68;
+    }
+
+    /* ── MODULE FLOW (04) ────────────────────────────── */
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .pub-item {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 2.2rem;
+      padding: 1.85rem 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .pub-year {
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--blue-mid);
+      letter-spacing: 0.06em;
+      padding-top: 0.2rem;
+      text-align: right;
+    }
+
+    .pub-content { min-width: 0; }
+
+    .pub-content .pub-type {
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 500;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .pub-content .pub-title {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--blue-deep);
+      margin-bottom: 0.45rem;
+      line-height: 1.4;
+    }
+
+    .pub-content .pub-desc {
+      font-size: 1.08rem;
+      color: var(--ink-light);
+      line-height: 1.68;
+    }
+
+    .flow-note {
+      margin-top: 1.6rem;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* ── REFLECTIONS & REFERENCES (05) ───────────────── */
+    .reflections-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .reflections-text, .references-panel { min-width: 0; }
+
+    .reflections-text h3,
+    .references-panel h3 {
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 500;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--blue-mid);
+      margin-bottom: 1.1rem;
+    }
+
+    .reflections-text p {
+      margin-bottom: 1.15rem;
+      font-size: 1.12rem;
+      color: var(--ink-light);
+      line-height: 1.72;
+    }
+
+    .ref-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .ref-list li {
+      font-size: 0.96rem;
+      color: var(--ink-light);
+      line-height: 1.6;
+      padding-left: 1.4em;
+      text-indent: -1.4em;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.8rem;
+    }
+
+    .ref-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .closing-cta {
+      margin-top: 3.2rem;
+      padding: 2rem 2.2rem;
+      border: 1px solid var(--rule);
+      background: rgba(255, 255, 255, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .closing-cta-text strong {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--blue-deep);
+      margin-bottom: 0.2rem;
+    }
+
+    .closing-cta-text span {
+      font-size: 1.02rem;
+      color: var(--ink-light);
+    }
+
+    .closing-cta-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 500;
+      font-size: 0.875rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 1100px) {
+      nav { padding: 0.8rem 1.5rem; flex-direction: column; gap: 0.4rem; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 0.2rem 1.2rem; }
+    }
+
+    @media (max-width: 900px) {
+      .project-hero { padding: 10.5rem 1.5rem 3.5rem; }
+      section { padding: 4rem 1.5rem; }
+
+      .summary-strip { grid-template-columns: 1fr 1fr; }
+      .summary-cell { border-bottom: 1px solid var(--rule); }
+      .summary-cell:nth-child(2n) { border-right: none; }
+      .summary-cell:nth-last-child(-n+2) { border-bottom: none; }
+
+      .about-grid,
+      .teaching-list,
+      .reflections-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+      .research-grid { grid-template-columns: 1fr; }
+      .research-item { border-right: none; border-bottom: 1px solid var(--rule); }
+      .research-item:last-child { border-bottom: none; }
+
+      .pub-item { grid-template-columns: 1fr; gap: 0.45rem; }
+      .pub-year { text-align: left; }
+
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 2rem 1.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { gap: 0.2rem 0.8rem; }
+      .nav-links a { letter-spacing: 0.04em; }
+      .hero-overline { letter-spacing: 0.06em; gap: 0.6rem; }
+      .hero-overline::before { width: 1rem; }
+      .section-header { gap: 0.75rem; }
+      .summary-strip { grid-template-columns: 1fr; }
+      .summary-cell { border-right: none; border-bottom: 1px solid var(--rule); }
+      .summary-cell:last-child { border-bottom: none; }
+      .hero-cta .btn,
+      .closing-cta-actions .btn { width: 100%; text-align: center; padding: 0.75rem 1rem; letter-spacing: 0.08em; }
+      .closing-cta { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="../index.html" class="nav-logo">赵舒旻 · Shumin Zhao</a>
+  <ul class="nav-links">
+    <li><a href="../index.html#about">About</a></li>
+    <li><a href="../index.html#research">Research</a></li>
+    <li><a href="../index.html#publications">Publications</a></li>
+    <li><a href="../index.html#teaching">Teaching</a></li>
+    <li><a href="../index.html#projects" class="active">Projects</a></li>
+    <li><a href="../index.html#service">Service</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="project-hero">
+  <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
+  <div class="hero-overline">Instructional Design · ITLD 613: Digital Communication and Social Learning</div>
+  <h1>From CV to Website: Building Your Academic Website with AI Agents</h1>
+  <p class="hero-desc">
+    A 60-minute asynchronous online module designed to help graduate students develop AI literacy by collaborating with a desktop AI agent on an authentic academic project.
+  </p>
+  <div class="hero-cta">
+    <a href="https://miro.com/app/board/uXjVEEHzgO4=/?share_link_id=140712535181" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Explore the Miro Module &#8599;</a>
+    <a href="#module-flow" class="btn btn-outline">Jump to Module Flow &darr;</a>
+  </div>
+  <div class="summary-strip">
+    <div class="summary-cell">
+      <div class="summary-label">Format</div>
+      <div class="summary-value">Asynchronous, self-paced on Miro</div>
+    </div>
+    <div class="summary-cell">
+      <div class="summary-label">Duration</div>
+      <div class="summary-value">~60 minutes (7 core modules + optional Q&amp;A)</div>
+    </div>
+    <div class="summary-cell">
+      <div class="summary-label">Learners</div>
+      <div class="summary-value">Doctoral &amp; graduate students (no coding required)</div>
+    </div>
+    <div class="summary-cell">
+      <div class="summary-label">Tools</div>
+      <div class="summary-value">ChatGPT Desktop (Codex) &amp; optional GitHub Pages</div>
+    </div>
+  </div>
+</header>
+
+<!-- 01 DESIGN INTENT -->
+<section id="intent">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>Design Intent &amp; Learning Context</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        This module grew out of conversations with fellow doctoral students about how they use generative AI. While most were comfortable asking chatbots questions or creating slides, many had never used desktop AI applications or worked directly with an AI agent on local files.
+      </p>
+      <p>
+        Rather than packing multiple agent features and multi-agent workflows into a single one-hour session, I centered the module on <strong>one authentic task</strong>: turning a learner's own academic CV into a personal academic website. Grounded in AI literacy frameworks (Long &amp; Magerko, 2020; Ng et al., 2021), a real project gives learners a meaningful reason to understand, use, and critically evaluate AI outputs instead of merely knowing how to open a tool.
+      </p>
+      <p>
+        Because an academic website communicates research interests, publications, teaching experience, and service to peers and potential employers, learners care about factual accuracy and visual presentation. Throughout the module, AI acts as a mediating technical partner—while the learner remains responsible for verifying every claim, articulating preferences, and making final design decisions.
+      </p>
+    </div>
+    <aside class="about-sidebar">
+      <div class="affiliation-card">
+        <div class="institution">Target Learners</div>
+        <div class="role">Graduate &amp; Doctoral Students</div>
+        <div class="detail">
+          Designed for adult graduate learners—especially doctoral students in education—who already have an academic CV and basic chatbot experience, but little or no prior experience with programming, GitHub, or AI agents.
+        </div>
+      </div>
+      <div class="affiliation-card">
+        <div class="institution">Learner Agency &amp; Privacy</div>
+        <div class="role">Local-First, Optional Publishing</div>
+        <div class="detail">
+          AI is not treated as an infallible expert. Publishing via GitHub Pages is explicitly optional: learners may complete the full module locally while practicing informed decision-making about public personal information.
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- 02 LEARNING OBJECTIVES -->
+<section id="objectives">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Learning Objectives</h2>
+  </div>
+  <div class="teaching-list">
+    <article class="teaching-item">
+      <div class="course-code">LO1</div>
+      <h3>Distinguish AI Agents from Traditional Chatbots</h3>
+      <p>Understand how tool-using desktop AI agents—capable of reading local folders, creating files, and iterating inside a project workspace—differ from conventional conversational chatbots.</p>
+    </article>
+    <article class="teaching-item">
+      <div class="course-code">LO2</div>
+      <h3>Build a Personal Academic Website from a CV</h3>
+      <p>Collaborate with an AI agent using structured natural language prompts to transform an existing academic CV into a working personal website without prior programming experience.</p>
+    </article>
+    <article class="teaching-item">
+      <div class="course-code">LO3</div>
+      <h3>Evaluate and Iteratively Improve AI Output</h3>
+      <p>Critically compare AI-generated content and layouts against one's CV and design goals, then refine the website through targeted revision prompts and structured peer feedback.</p>
+    </article>
+    <article class="teaching-item">
+      <div class="course-code">LO4</div>
+      <h3>Plan and Optionally Publish via GitHub Pages</h3>
+      <p>Use AI guidance to understand and configure GitHub Pages deployment while reviewing files and making informed choices about which personal details to make public.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 03 PEDAGOGICAL & THEORETICAL FOUNDATIONS -->
+<section id="foundations">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Pedagogical &amp; Theoretical Foundations</h2>
+  </div>
+  <div class="research-grid">
+    <article class="research-item">
+      <span class="research-num">01</span>
+      <h3>Social Constructivism &amp; Scaffolding</h3>
+      <div class="foundation-cite">Vygotsky (1978) · Wood et al. (1976)</div>
+      <p>Built around the Zone of Proximal Development (ZPD). Setup checklists, screenshot guides, and customizable prompt examples scaffold early steps while learners gradually take independent control of content and design.</p>
+    </article>
+    <article class="research-item">
+      <span class="research-num">02</span>
+      <h3>Cognitive Apprenticeship</h3>
+      <div class="foundation-cite">Collins, Brown, &amp; Holum (1991)</div>
+      <p>Three short modeling videos make expert thinking visible—demonstrating not only technical actions in Codex and GitHub Pages, but also the judgment calls behind organizing content and revising a site.</p>
+    </article>
+    <article class="research-item">
+      <span class="research-num">03</span>
+      <h3>Active Video &amp; Cognitive Load</h3>
+      <div class="foundation-cite">Brame (2016) · Szpunar et al. (2013)</div>
+      <p>Instructional videos are segmented into 2-, 3-, and 3-minute clips to manage cognitive load. Each clip is paired beside a multiple-choice question and a Miro Flip Card revealing the explanation for low-stakes self-assessment.</p>
+    </article>
+  </div>
+  <div class="research-grid" style="margin-top:0; border-top:none;">
+    <article class="research-item">
+      <span class="research-num">04</span>
+      <h3>Separating Planning from Code</h3>
+      <div class="foundation-cite">Hmelo-Silver (2004)</div>
+      <p>Four scaffolded prompts separate CV content drafting and GitHub template inspiration from code generation, preventing passive one-shot prompting and turning website creation into authentic, learner-directed problem solving.</p>
+    </article>
+    <article class="research-item">
+      <span class="research-num">05</span>
+      <h3>Peer Gallery &amp; Feedback</h3>
+      <div class="foundation-cite">Topping (1998) · Hattie &amp; Timperley (2007)</div>
+      <p>In Module 06, learners share a link or screenshot plus one useful prompt, give a peer one strength, one suggestion, and one takeaway, and translate peer suggestions into a concrete revision prompt.</p>
+    </article>
+    <article class="research-item">
+      <span class="research-num">06</span>
+      <h3>Formative &amp; Self-Regulated Learning</h3>
+      <div class="foundation-cite">Nicol &amp; Macfarlane-Dick (2006)</div>
+      <p>Rather than a final exam, evidence of learning is a functioning local website alongside revisions and reflection. Knowledge checks, local previews, privacy reviews, and final reflection cultivate self-regulation.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 04 MODULE FLOW -->
+<section id="module-flow">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Module Structure &amp; 60-Minute Flow</h2>
+  </div>
+  <div class="pub-list">
+    <div class="pub-item">
+      <div class="pub-year">Module 01 · 10 min</div>
+      <div class="pub-content">
+        <div class="pub-type">Aligned Objective: LO1</div>
+        <div class="pub-title">Getting Started</div>
+        <div class="pub-desc">Set up ChatGPT Desktop (Codex), prepare a dedicated local CV folder, review screenshot guides for optional browser integration, and run a short test prompt confirming that Codex can read local files.</div>
+      </div>
+    </div>
+    <div class="pub-item">
+      <div class="pub-year">Module 02 · 10 min</div>
+      <div class="pub-content">
+        <div class="pub-type">Aligned Objectives: LO1–LO4</div>
+        <div class="pub-title">Instructional Videos &amp; Interactive Knowledge Checks</div>
+        <div class="pub-desc">Watch three short instructor-created videos (planned at 2, 3, and 3 minutes) introducing chatbots vs. AI agents, developing and revising a website, and publishing via GitHub Pages—each followed by a multiple-choice check and Miro Flip Card explanation.</div>
+      </div>
+    </div>
+    <div class="pub-item">
+      <div class="pub-year">Module 03 · 12 min</div>
+      <div class="pub-content">
+        <div class="pub-type">Aligned Objectives: LO2, LO3</div>
+        <div class="pub-title">Learner-to-AI: Plan Your Website</div>
+        <div class="pub-desc">Ask Codex to read the CV, propose sections, and draft written website copy without generating code yet. Review and refine the text draft, browse academic website templates on GitHub for inspiration, and approve a proposed design.</div>
+      </div>
+    </div>
+    <div class="pub-item">
+      <div class="pub-year">Module 04 · 8 min</div>
+      <div class="pub-content">
+        <div class="pub-type">Aligned Objectives: LO2, LO3</div>
+        <div class="pub-title">Learner-to-AI: Build &amp; Refine</div>
+        <div class="pub-desc">Prompt Codex to generate and locally preview the approved website. Inspect factual accuracy and layout against the original CV, identify specific improvements, and communicate targeted revision prompts.</div>
+      </div>
+    </div>
+    <div class="pub-item">
+      <div class="pub-year">Module 05 · 10 min</div>
+      <div class="pub-content">
+        <div class="pub-type">Aligned Objective: LO4</div>
+        <div class="pub-title">Publish Your Website (Optional)</div>
+        <div class="pub-desc">Audit all project files and personal details that would become public before allowing AI to configure GitHub Pages. Learners choose whether to publish online or keep a functioning local website.</div>
+      </div>
+    </div>
+    <div class="pub-item">
+      <div class="pub-year">Module 06 · 7 min</div>
+      <div class="pub-content">
+        <div class="pub-type">Aligned Objective: LO3</div>
+        <div class="pub-title">Learner-to-Learner: Peer Gallery</div>
+        <div class="pub-desc">Share a website link or screenshot alongside one helpful prompt. Review a classmate's work by offering one strength, one suggestion, and one learning takeaway, then turn peer feedback into a follow-up revision prompt.</div>
+      </div>
+    </div>
+    <div class="pub-item">
+      <div class="pub-year">Module 07 · 3 min</div>
+      <div class="pub-content">
+        <div class="pub-type">Aligned Objectives: LO1–LO4</div>
+        <div class="pub-title">Reflection</div>
+        <div class="pub-desc">Synthesize what distinguishes AI agents from chatbots, what worked in human–AI communication, current agent limitations, and other academic tasks that could be thoughtfully delegated.</div>
+      </div>
+    </div>
+    <div class="pub-item">
+      <div class="pub-year">Optional · Async</div>
+      <div class="pub-content">
+        <div class="pub-type">Aligned Objectives: LO1–LO4</div>
+        <div class="pub-title">Learner-to-Instructor: Help &amp; Resources</div>
+        <div class="pub-desc">Post sticky notes identifying the module, technical issue, and troubleshooting steps already attempted so the instructor can provide targeted support without blocking self-paced progress.</div>
+      </div>
+    </div>
+  </div>
+  <p class="flow-note">
+    Total planned duration: 60 minutes of structured learning activities (excluding optional instructor follow-up and asynchronous return visits to the Peer Gallery).
+  </p>
+</section>
+
+<!-- 05 DESIGN REFLECTIONS & REFERENCES -->
+<section id="reflections">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>Design Reflections &amp; References</h2>
+  </div>
+  <div class="reflections-grid">
+    <div class="reflections-text">
+      <h3>Design Reflections &amp; Next Steps</h3>
+      <p>
+        Designing this module reinforced that effective AI instruction should start from learners' authentic needs rather than the sheer number of AI capabilities available. Narrowing the scope from multi-agent workflows to a single meaningful academic website allowed novice users to focus on decision-making rather than technical overload.
+      </p>
+      <p>
+        Just as importantly, the core educational value lies not only in the finished webpage, but in the iterative cycle of planning, communicating intent, checking accuracy, and revising with peer input.
+      </p>
+      <p>
+        All instructional materials on Miro are complete. Future iterations will gather peer usability feedback and learner outcome data, verify tool permissions ahead of workshops, and—if stricter response tracking is needed—consider embedding knowledge-check questions directly within an interactive video platform.
+      </p>
+    </div>
+    <aside class="references-panel">
+      <h3>References</h3>
+      <ul class="ref-list">
+        <li>Brame, C. J. (2016). Effective educational videos: Principles and guidelines for maximizing student learning from video content. <em>CBE—Life Sciences Education</em>, 15(4), es6.</li>
+        <li>Collins, A., Brown, J. S., &amp; Holum, A. (1991). Cognitive apprenticeship: Making thinking visible. <em>American Educator</em>, 15(3), 6–11, 38–46.</li>
+        <li>Hattie, J., &amp; Timperley, H. (2007). The power of feedback. <em>Review of Educational Research</em>, 77(1), 81–112.</li>
+        <li>Hmelo-Silver, C. E. (2004). Problem-based learning: What and how do students learn? <em>Educational Psychology Review</em>, 16, 235–266.</li>
+        <li>Long, D., &amp; Magerko, B. (2020). What is AI literacy? Competencies and design considerations. <em>Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems</em>, 1–16.</li>
+        <li>Ng, D. T. K., Leung, J. K. L., Chu, S. K. W., &amp; Qiao, M. S. (2021). Conceptualizing AI literacy: An exploratory review. <em>Computers and Education: Artificial Intelligence</em>, 2, Article 100041.</li>
+        <li>Nicol, D. J., &amp; Macfarlane-Dick, D. (2006). Formative assessment and self-regulated learning: A model and seven principles of good feedback practice. <em>Studies in Higher Education</em>, 31(2), 199–218.</li>
+        <li>Szpunar, K. K., Khan, N. Y., &amp; Schacter, D. L. (2013). Interpolated memory tests reduce mind wandering and improve learning of online lectures. <em>PNAS</em>, 110(16), 6313–6317.</li>
+        <li>Topping, K. (1998). Peer assessment between students in colleges and universities. <em>Review of Educational Research</em>, 68(3), 249–276.</li>
+        <li>Vygotsky, L. S. (1978). <em>Mind in society: The development of higher psychological processes</em>. Harvard University Press.</li>
+        <li>Wood, D., Bruner, J. S., &amp; Ross, G. (1976). The role of tutoring in problem solving. <em>Journal of Child Psychology and Psychiatry</em>, 17(2), 89–100.</li>
+      </ul>
+    </aside>
+  </div>
+
+  <div class="closing-cta">
+    <div class="closing-cta-text">
+      <strong>Ready to view the interactive board?</strong>
+      <span>Browse all 7 modules, instructional videos, Flip Card checks, and scaffolded prompts on Miro.</span>
+    </div>
+    <div class="closing-cta-actions">
+      <a href="https://miro.com/app/board/uXjVEEHzgO4=/?share_link_id=140712535181" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Miro Learning Module &#8599;</a>
+      <a href="../index.html#projects" class="btn btn-outline">&larr; Back to Homepage</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Shumin Zhao 赵舒旻 · University of Nevada, Reno</p>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.02 });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
